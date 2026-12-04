@@ -1,0 +1,114 @@
+# Hackathon Team config. Edit this file, not the skills.
+# Paths are relative to $HERMES_HOME/hackathon-team/
+
+owner:
+  timezone: Asia/Dhaka
+  telegram_digest: true          # PM sends daily digest to Telegram
+  github_user: sufianweb3
+  auto_push_github: false        # true = Tech Team may push to a new private repo without asking
+
+focus:
+  primary: [web3, ai]            # what we hunt
+  ecosystems_preferred: [bnb, base, solana, sui, aptos, near, polygon, arbitrum, optimism, ton, avalanche, starknet]
+  themes_preferred: [ai-agents, defi, trading, payments, infra, dev-tools, security, consumer-crypto]
+  skip_themes: [hardware, biotech, game-engine-only]
+  online_only: true              # skip IRL-only events
+  min_prize_usd: 1000            # ignore below this total pool (bounties count)
+
+capacity:
+  max_active_builds: 2           # hackathons in BUILDING at the same time
+  exposure_slots_per_month: 1    # big Zone 3 events joined for exposure
+  build_hours_per_day: 6         # realistic solo + agent throughput
+  ready_buffer_hours: 24         # be READY_TO_SUBMIT this long before deadline
+
+scoring:                         # used by scripts/score.py
+  weights:                       # win probability factors, must sum to 1.0
+    crowd: 0.35
+    fit: 0.25
+    criteria_fit: 0.15
+    time: 0.10
+    track_record: 0.10
+    bounty_stack: 0.05
+  zones:
+    zone1_min: 60                # WinScore >= 60 -> Zone 1
+    zone2_min: 35                # 35..59 -> Zone 2, below -> Zone 3
+    zone1_max_subs_per_slot: 15  # more projects per paid slot than this: never Zone 1
+    zone2_max_subs_per_slot: 40  # more than this: Zone 3
+  exposure:
+    flagship_prize_usd: 100000   # pool at or above this = exposure candidate
+    flagship_hosts: [ethglobal, colosseum, solana, chainlink, encode, google, openai, anthropic, aws, microsoft]
+  submission_rate: 0.15          # registrants -> real submissions when only registrants are known
+  default_submissions_by_tier:   # used when nothing is known
+    flagship: 400
+    major: 150
+    mid: 60
+    niche: 25
+
+panel:
+  approve_min_avg: 7.5           # weighted avg /10 to approve an idea
+  approve_min_single: 5          # no judge may score below this
+  max_idea_rounds: 2
+  max_final_fix_rounds: 1
+  default_criteria:              # used when hackathon publishes none
+    technical_execution: 25
+    innovation: 25
+    impact_usefulness: 20
+    sponsor_tech_usage: 15
+    presentation_demo: 15
+
+build:
+  max_features: 3
+  testnet_only: true
+  max_test_loops: 3
+  feature_freeze_hours: 24       # no new features inside this window before ready time
+  reuse_repos:                   # Tech Team may pull from these
+    - https://github.com/sufianweb3/ui-mate
+    - https://github.com/sufianweb3/claude-kit
+  deploy_targets: [vercel, cloudflare-pages, cloudflare-workers]
+
+video:
+  default_max_seconds: 180
+  resolution: 1920x1080
+  voice: tts                     # tts | none (silent with captions)
+
+model_tiers:                     # map to KeyRouter aliases if your Hermes build allows per-subagent models
+  fast: scout, registry upkeep, digest
+  smart: validator, panel, ideator, finalist, submitter
+  code: tech team, tester
+
+sources:
+  platforms:
+    - {name: DoraHacks, url: https://dorahacks.io/hackathon}
+    - {name: Devfolio, url: https://devfolio.co/hackathons}
+    - {name: ETHGlobal, url: https://ethglobal.com/events}
+    - {name: Devpost, url: https://devpost.com/hackathons}
+    - {name: HackQuest, url: https://www.hackquest.io/hackathons}
+    - {name: Akindo, url: https://app.akindo.io/hackathons}
+    - {name: Encode Club, url: https://www.encode.club/programmes-and-hackathons}
+    - {name: Taikai, url: https://taikai.network/hackathons}
+    - {name: Colosseum, url: https://www.colosseum.org}
+    - {name: Superteam Earn, url: https://earn.superteam.fun}
+    - {name: Gitcoin, url: https://www.gitcoin.co}
+    - {name: lablab.ai, url: https://lablab.ai/event}
+    - {name: Cerebral Valley, url: https://cerebralvalley.ai/events}
+  x_queries:
+    - 'hackathon "prize pool" (web3 OR onchain OR crypto) -filter:replies'
+    - 'hackathon (AI agents OR agentic) prize -filter:replies'
+    - '"registrations open" hackathon (blockchain OR AI)'
+    - '"BUIDL" hackathon DoraHacks'
+    - 'hackathon bounty (Base OR Solana OR BNB OR Sui OR Aptos OR NEAR)'
+  x_accounts:                    # Scout verifies each handle on first run and fixes wrong ones here
+    - DoraHacks
+    - ETHGlobal
+    - devfolio
+    - HackQuest_
+    - EncodeClub
+    - colosseum
+    - SuperteamEarn
+    - lablabai
+    - BNBCHAIN
+    - base
+    - solana
+    - SuiNetwork
+    - Aptos
+    - NEARProtocol

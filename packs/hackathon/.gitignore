@@ -1,0 +1,7 @@
+# runtime output
+hx/
+reports/
+data/archive.jsonl
+*.tmp
+__pycache__/
+.env

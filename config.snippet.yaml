@@ -1,0 +1,7 @@
+# Merge into ~/.hermes/config.yaml (do not duplicate existing top-level keys).
+# install.sh adds the Docker volumes itself.
+
+delegation:
+  max_concurrent_children: 3      # small VM and free-model rate limits
+  max_iterations: 90
+  # model: "<your KeyRouter coding model>"   # cheaper model for all sub-agents
